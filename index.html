@@ -2899,6 +2899,82 @@ const LIFT_COORDS = {
       );
     }
 
+    function OpenToday({ openRunIds, openLiftIds, groomedRunIds }) {
+      const [expanded, setExpanded] = useState(false);
+
+      const openLifts = useMemo(() =>
+        Object.values(LIFTS).filter(l => openLiftIds.has(l.id)),
+      [openLiftIds]);
+
+      const openRuns = useMemo(() =>
+        Object.values(RUNS).filter(r => openRunIds.has(r.id)).sort((a,b) => a.name.localeCompare(b.name)),
+      [openRunIds]);
+
+      const totalLifts = Object.keys(LIFTS).length;
+      const totalRuns = Object.keys(RUNS).length;
+      const hasData = openRunIds.size > 0 || openLiftIds.size > 0;
+
+      return (
+        <div className="bg-mountain-800 rounded-xl p-5 border border-slate-700">
+          <button onClick={() => setExpanded(e => !e)}
+            className="w-full flex items-center justify-between text-left">
+            <h2 className="text-lg font-semibold">What's open today</h2>
+            <span className="text-xs text-slate-400 flex items-center gap-1.5">
+              {expanded ? 'Hide' : hasData ? `${openLifts.length} lifts · ${openRuns.length} runs` : 'No data yet'}
+              <span style={{display:'inline-block', transition:'transform 0.2s ease', transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)'}}>▾</span>
+            </span>
+          </button>
+
+          {expanded && (
+            <div className="mt-3 fade-in">
+              {!hasData && (
+                <div className="text-sm text-slate-500 py-4 text-center">No open/closed data available yet today</div>
+              )}
+              {hasData && (
+                <>
+                  <div className="text-xs text-slate-400 uppercase tracking-wide mb-2">
+                    Lifts running ({openLifts.length} of {totalLifts})
+                  </div>
+                  <div className="space-y-1 max-h-[160px] overflow-y-auto pr-1 mb-4">
+                    {openLifts.map(l => (
+                      <div key={l.id} className="flex items-center gap-2 py-1.5 px-2 rounded-md bg-slate-700/30 text-sm">
+                        <span className="text-amber-400">▲</span>
+                        <span className="flex-1">{l.name}</span>
+                      </div>
+                    ))}
+                    {openLifts.length === 0 && (
+                      <div className="text-xs text-slate-600 py-2">None running yet today</div>
+                    )}
+                  </div>
+
+                  <div className="text-xs text-slate-400 uppercase tracking-wide mb-2">
+                    Runs open ({openRuns.length} of {totalRuns})
+                  </div>
+                  <div className="space-y-1 max-h-[280px] overflow-y-auto pr-1">
+                    {openRuns.map(r => {
+                      const meta = DIFF_META[r.difficulty];
+                      const isGroomed = groomedRunIds.has(r.id);
+                      return (
+                        <div key={r.id} className="flex items-center gap-2 py-1.5 px-2 rounded-md hover:bg-slate-700/40 text-sm">
+                          <span style={{color: r.difficulty==='black' ? '#e2e8f0' : meta.color, fontSize:'12px'}}>{meta.icon}</span>
+                          <span className="flex-1">{r.name}</span>
+                          {isGroomed && <span title="Groomed today">🧊</span>}
+                          <span className="text-xs text-slate-500">{r.area}</span>
+                        </div>
+                      );
+                    })}
+                    {openRuns.length === 0 && (
+                      <div className="text-xs text-slate-600 py-2">None open yet today</div>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+        </div>
+      );
+    }
+
     function RunSearch() {
       const [query, setQuery] = useState("");
       const [filterDiff, setFilterDiff] = useState("all");
@@ -3093,6 +3169,7 @@ const LIFT_COORDS = {
               {/* Right: Controls + Route */}
               <div className="lg:col-span-2 space-y-5">
                 <RouteConfig onGenerate={handleGenerate} groomedRunIds={groomedRunIds} groomedUpdatedAt={groomedUpdatedAt} openRunIds={openRunIds} openLiftIds={openLiftIds} onReset={profile ? handleReset : null} />
+                <OpenToday openRunIds={openRunIds} openLiftIds={openLiftIds} groomedRunIds={groomedRunIds} />
                 <RouteDisplay
                   result={routeResult}
                   hoveredRunId={hoveredRunId}
