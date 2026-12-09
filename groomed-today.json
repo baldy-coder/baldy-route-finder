@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T01:05:19.194807+00:00",
+  "updatedAt": "2026-12-09T14:10:57.224605+00:00",
   "groomedRunIds": [
     "1-80",
     "upper-college",
@@ -37,26 +37,20 @@
     "last7d": 5,
     "base": 28,
     "season": 40,
-    "resortUpdated": "Dec 08, 5:12 AM MT"
+    "resortUpdated": "Dec 09, 5:07 AM MT"
   },
   "forecast": [
     {
       "day": "Today",
-      "high": 28,
-      "low": 10,
-      "conditions": "Mostly Sunny"
-    },
-    {
-      "day": "Wednesday 9th",
       "high": 30,
-      "low": 21,
-      "conditions": "Partly Cloudy"
+      "low": 23,
+      "conditions": "Mostly Cloudy"
     },
     {
       "day": "Thursday 10th",
       "high": 32,
-      "low": 19,
-      "conditions": "Partly Cloudy"
+      "low": 21,
+      "conditions": "Mostly Cloudy"
     },
     {
       "day": "Friday 11th",
@@ -73,20 +67,20 @@
     {
       "day": "Sunday 13th",
       "high": 21,
-      "low": 5,
-      "conditions": "Cloudy with Moderate/Heavy Snowfall"
+      "low": 3,
+      "conditions": "Sunny"
     },
     {
       "day": "Monday 14th",
       "high": 25,
       "low": 12,
-      "conditions": "Partly Cloudy"
+      "conditions": "Mostly Cloudy"
     },
     {
       "day": "Tuesday 15th",
-      "high": 19,
-      "low": 18,
-      "conditions": ""
+      "high": 25,
+      "low": 16,
+      "conditions": "Mostly Cloudy"
     }
   ]
 }
