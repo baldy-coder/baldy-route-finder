@@ -1,11 +1,92 @@
 {
-  "updatedAt": "2026-12-07T14:11:03.728909+00:00",
+  "updatedAt": "2026-12-09T01:05:19.194807+00:00",
   "groomedRunIds": [
     "1-80",
     "upper-college",
     "upper-limelight",
     "upper-warm-springs"
   ],
-  "openRunIds": [],
-  "openLiftIds": []
+  "openRunIds": [
+    "1-80",
+    "blue-grouse",
+    "bowl-lane",
+    "christmas-bowl",
+    "christmas-ridge",
+    "cut-off",
+    "easter-bowl",
+    "kaitlyns-bowl",
+    "leftys-bowl",
+    "little-easter-bowl",
+    "lookout-bowl",
+    "mayday-bowl",
+    "ridge",
+    "sigis-bowl",
+    "upper-college",
+    "upper-holiday",
+    "upper-limelight",
+    "upper-river-run",
+    "upper-warm-springs"
+  ],
+  "openLiftIds": [
+    "gondola",
+    "gondola-christmas"
+  ],
+  "snowReport": {
+    "overnight": 0,
+    "last24h": 0,
+    "last7d": 5,
+    "base": 28,
+    "season": 40,
+    "resortUpdated": "Dec 08, 5:12 AM MT"
+  },
+  "forecast": [
+    {
+      "day": "Today",
+      "high": 28,
+      "low": 10,
+      "conditions": "Mostly Sunny"
+    },
+    {
+      "day": "Wednesday 9th",
+      "high": 30,
+      "low": 21,
+      "conditions": "Partly Cloudy"
+    },
+    {
+      "day": "Thursday 10th",
+      "high": 32,
+      "low": 19,
+      "conditions": "Partly Cloudy"
+    },
+    {
+      "day": "Friday 11th",
+      "high": 25,
+      "low": 12,
+      "conditions": "Cloudy with Moderate/Heavy Snowfall"
+    },
+    {
+      "day": "Saturday 12th",
+      "high": 18,
+      "low": 5,
+      "conditions": "Sunny"
+    },
+    {
+      "day": "Sunday 13th",
+      "high": 21,
+      "low": 5,
+      "conditions": "Cloudy with Moderate/Heavy Snowfall"
+    },
+    {
+      "day": "Monday 14th",
+      "high": 25,
+      "low": 12,
+      "conditions": "Partly Cloudy"
+    },
+    {
+      "day": "Tuesday 15th",
+      "high": 19,
+      "low": 18,
+      "conditions": ""
+    }
+  ]
 }

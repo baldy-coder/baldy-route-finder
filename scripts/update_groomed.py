@@ -8,6 +8,7 @@ Writes groomed-today.json in the repo root. Committing/pushing that file is
 left to the caller (the scheduled job), not done by this script.
 """
 import datetime
+import html as html_lib
 import json
 import os
 import re
@@ -48,6 +49,17 @@ LIFT_REQUIREMENTS = {
 }
 
 
+# The scraper runs at 7am, before lifts start turning — at that hour the resort
+# marks today's terrain "Expected"/"Scheduled", not "Open". All of these mean
+# "operating today" for a day-planning app; only "closed" means it isn't.
+TRAIL_OPEN_STATUSES = {"open", "expected", "delayed"}
+LIFT_OPEN_STATUSES = {"open", "scheduled", "delayed", "hold"}
+
+
+def has_status(spans, statuses):
+    return any(f"mc__icon-{s}" in cls.split() for cls, _ in spans for s in statuses)
+
+
 def normalize(name):
     s = name.lower().replace("'", "").replace("’", "")
     s = re.sub(r"[^a-z0-9]+", " ", s)
@@ -76,6 +88,7 @@ class TrailTableParser(HTMLParser):
         self._in_cell = False
         self._cur_span_classes = None
         self._cur_span_text = ""
+        self._span_depth = 0
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -84,20 +97,27 @@ class TrailTableParser(HTMLParser):
             self._cells = []
         elif tag == "td" and self._in_row:
             self._in_cell = True
+            self._span_depth = 0
             self._cells.append({"spans": []})
         elif tag == "span" and self._in_cell:
-            self._cur_span_classes = attrs.get("class", "")
-            self._cur_span_text = ""
+            # Some trail names carry a nested note span (e.g. "Bowl Lane <span>MANDATORY:
+            # Hike thru terrain only...</span>") — only the outer span's own text is the name.
+            self._span_depth += 1
+            if self._span_depth == 1:
+                self._cur_span_classes = attrs.get("class", "")
+                self._cur_span_text = ""
 
     def handle_data(self, data):
-        if self._cur_span_classes is not None:
+        if self._cur_span_classes is not None and self._span_depth == 1:
             self._cur_span_text += data
 
     def handle_endtag(self, tag):
-        if tag == "span" and self._cur_span_classes is not None:
-            self._cells[-1]["spans"].append((self._cur_span_classes, self._cur_span_text.strip()))
-            self._cur_span_classes = None
-            self._cur_span_text = ""
+        if tag == "span" and self._span_depth > 0:
+            if self._span_depth == 1 and self._cur_span_classes is not None:
+                self._cells[-1]["spans"].append((self._cur_span_classes, self._cur_span_text.strip()))
+                self._cur_span_classes = None
+                self._cur_span_text = ""
+            self._span_depth -= 1
         elif tag == "td":
             self._in_cell = False
         elif tag == "tr":
@@ -115,7 +135,7 @@ class TrailTableParser(HTMLParser):
             return
         status_spans = self._cells[1]["spans"] if len(self._cells) > 1 else []
         groomed_spans = self._cells[2]["spans"]
-        is_open = any("mc__icon-open" in cls for cls, _ in status_spans)
+        is_open = has_status(status_spans, TRAIL_OPEN_STATUSES)
         is_groomed = any("mc__icon-groomed" in cls for cls, _ in groomed_spans)
         self.trails.append({"name": name, "open": is_open, "groomed": is_groomed})
 
@@ -175,7 +195,7 @@ class LiftTableParser(HTMLParser):
         if not name:
             return
         status_spans = self._cells[2]["spans"] if len(self._cells) > 2 else []
-        is_open = any("mc__icon-open" in cls for cls, _ in status_spans)
+        is_open = has_status(status_spans, LIFT_OPEN_STATUSES)
         self.lifts.append({"name": name, "open": is_open})
 
 
@@ -197,6 +217,54 @@ def extract_bald_mountain_section(html):
 
 def extract_bald_lifts_section(html):
     return extract_section(html, "lifts-bald", "lifts-dollar")
+
+
+SNOW_LABELS = {
+    "overnight": "overnight",
+    "24 hours": "last24h",
+    "7 days": "last7d",
+    "base": "base",
+    "season": "season",
+}
+INCHES = r'(?:&#8221;|&rdquo;|”|")'
+
+
+def get_snow_report(html):
+    section = extract_section(html, "report-bald", "report-dollar")
+    report = {}
+    pattern = (r'<p class="mc__num mc__num-sm">\s*(\d+(?:\.\d+)?)\s*' + INCHES +
+               r'\s*</p>\s*</div>\s*<p class="mc__heading mc__h4">\s*([^<]+?)\s*</p>')
+    for value, label in re.findall(pattern, section):
+        key = SNOW_LABELS.get(label.strip().lower())
+        if key:
+            report[key] = float(value) if "." in value else int(value)
+    m = re.search(r"Last Updated:\s*([^<]+)", section)
+    if m:
+        report["resortUpdated"] = html_lib.unescape(m.group(1)).strip()
+    if not any(k in report for k in SNOW_LABELS.values()):
+        raise RuntimeError("No snowfall numbers found in report section")
+    return report
+
+
+def get_forecast(html):
+    section = extract_section(html, "forecast-bald", "forecast-dollar")
+    days = []
+    for chunk in section.split('class="swiper-slide"')[1:]:
+        day = re.search(r'<h3 class="mc__heading mc__h3">\s*([^<]+?)\s*</h3>', chunk)
+        high = re.search(r'High</h4>\s*<p class="mc__num mc__num-sm">\s*(-?\d+)', chunk)
+        low = re.search(r'Low</h4>\s*<p class="mc__num mc__num-sm">\s*(-?\d+)', chunk)
+        cond = re.search(r'<p class="mc__heading mc__h4">\s*([^<]+?)\s*</p>', chunk)
+        if not (day and high and low):
+            continue
+        days.append({
+            "day": html_lib.unescape(day.group(1)),
+            "high": int(high.group(1)),
+            "low": int(low.group(1)),
+            "conditions": html_lib.unescape(cond.group(1)) if cond else "",
+        })
+    if not days:
+        raise RuntimeError("No forecast days found in forecast section")
+    return days
 
 
 def get_open_lift_ids(html):
@@ -249,11 +317,26 @@ def main():
     groomed_ids, open_ids, unmatched, total = get_trail_status(html, our_runs)
     open_lift_ids, lift_unmatched, total_lifts = get_open_lift_ids(html)
 
+    # Weather is nice-to-have: a parse failure here shouldn't block the trail/lift
+    # data that routing depends on.
+    try:
+        snow_report = get_snow_report(html)
+    except Exception as e:
+        snow_report = None
+        print(f"WARNING: couldn't parse snow report: {e}")
+    try:
+        forecast = get_forecast(html)
+    except Exception as e:
+        forecast = None
+        print(f"WARNING: couldn't parse forecast: {e}")
+
     output = {
         "updatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "groomedRunIds": sorted(groomed_ids),
         "openRunIds": sorted(open_ids),
         "openLiftIds": sorted(open_lift_ids),
+        "snowReport": snow_report,
+        "forecast": forecast,
     }
     out_path = os.path.join(REPO_ROOT, "groomed-today.json")
     with open(out_path, "w") as f:
@@ -262,6 +345,10 @@ def main():
 
     print(f"Parsed {total} trails, {len(groomed_ids)} groomed runs matched, {len(open_ids)} open runs matched.")
     print(f"Parsed {total_lifts} lifts, {len(open_lift_ids)} of our {len(LIFT_REQUIREMENTS)} lifts open.")
+    if snow_report:
+        print(f"Snow report: {snow_report}")
+    if forecast:
+        print(f"Forecast: {len(forecast)} days, first = {forecast[0]}")
     if unmatched:
         print(f"Groomed/open on resort page but unrecognized (not in our RUNS data): {unmatched}")
     if lift_unmatched:

@@ -2135,6 +2135,9 @@ const LIFT_COORDS = {
 
         // ── SKI DOWN — chain runs until we reach a base ──
         let availableRunIds = [...bestLift.topRuns];
+        // Runs that cross each other (e.g. 1-80 and Upper College) connect both ways in the
+        // data; without this a single descent can ping-pong between them forever.
+        const skiedThisDescent = new Set();
 
         while (availableRunIds.length > 0 && clock < totalMinutes && safety < 300) {
           safety++;
@@ -2156,6 +2159,7 @@ const LIFT_COORDS = {
             const run = RUNS[rId];
             if (!run) continue;
             if (hasOpenData && !openSet.has(rId)) continue; // closed today — never route through it
+            if (skiedThisDescent.has(rId)) continue; // can't ski back uphill onto a run you already did
 
             const diffScore = scores[run.difficulty] || 0;
             const age = runHistory[rId] != null ? step - runHistory[rId] : 99;
@@ -2184,6 +2188,7 @@ const LIFT_COORDS = {
 
           clock += bestRun.time;
           runHistory[bestRun.id] = step;
+          skiedThisDescent.add(bestRun.id);
           areaVisits[bestRun.area] = (areaVisits[bestRun.area] || 0) + 1;
           step++;
 
@@ -2899,6 +2904,79 @@ const LIFT_COORDS = {
       );
     }
 
+    function conditionEmoji(cond) {
+      const c = (cond || '').toLowerCase();
+      if (c.includes('snow')) return '❄️';
+      if (c.includes('rain') || c.includes('shower')) return '🌧️';
+      if (c.includes('partly') || c.includes('mostly sunny')) return '⛅';
+      if (c.includes('cloud') || c.includes('overcast')) return '☁️';
+      if (c.includes('sun') || c.includes('clear')) return '☀️';
+      if (c.includes('wind')) return '💨';
+      return '🌡️';
+    }
+
+    function shortDay(day) {
+      // "Wednesday 9th" -> "Wed 9"; "Today" stays "Today"
+      const [name, num] = (day || '').split(' ');
+      if (!num) return name;
+      return `${name.slice(0, 3)} ${parseInt(num, 10) || ''}`.trim();
+    }
+
+    function SnowConditions({ snowReport, forecast }) {
+      if (!snowReport && !forecast) return null;
+      const totals = snowReport ? [
+        ['Overnight', snowReport.overnight],
+        ['24 hrs', snowReport.last24h],
+        ['7 days', snowReport.last7d],
+        ['Base', snowReport.base],
+        ['Season', snowReport.season],
+      ].filter(([, v]) => v != null) : [];
+
+      return (
+        <div className="bg-mountain-800 rounded-xl p-5 border border-slate-700">
+          <h2 className="text-lg font-semibold mb-3">Snow on Baldy</h2>
+
+          {totals.length > 0 && (
+            <div className="grid grid-cols-5 gap-2 mb-4">
+              {totals.map(([label, v]) => (
+                <div key={label} className="bg-slate-700/50 rounded-lg py-2 text-center">
+                  <div className="text-lg font-bold text-blue-300">{v}"</div>
+                  <div className="text-[11px] text-slate-400 leading-tight">{label}</div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {forecast && forecast.length > 0 && (
+            <>
+              <div className="text-xs text-slate-400 uppercase tracking-wide mb-2">Forecast</div>
+              <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+                {forecast.map(d => {
+                  const snowy = (d.conditions || '').toLowerCase().includes('snow');
+                  return (
+                    <div key={d.day} title={d.conditions}
+                      className={`flex-shrink-0 w-[72px] rounded-lg py-2 text-center ${snowy ? 'bg-blue-900/50 ring-1 ring-blue-400/50' : 'bg-slate-700/40'}`}>
+                      <div className="text-xs font-medium text-slate-300">{shortDay(d.day)}</div>
+                      <div className="text-2xl my-1">{conditionEmoji(d.conditions)}</div>
+                      <div className="text-xs">
+                        <span className="text-white font-semibold">{d.high}°</span>
+                        <span className="text-slate-500"> / {d.low}°</span>
+                      </div>
+                      {snowy && <div className="text-[10px] text-blue-300 mt-0.5">Snow</div>}
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
+
+          {snowReport && snowReport.resortUpdated && (
+            <div className="text-xs text-slate-500 mt-3">Resort report updated {snowReport.resortUpdated}</div>
+          )}
+        </div>
+      );
+    }
+
     function OpenToday({ openRunIds, openLiftIds, groomedRunIds }) {
       const [expanded, setExpanded] = useState(false);
 
@@ -3047,6 +3125,8 @@ const LIFT_COORDS = {
       const [groomedUpdatedAt, setGroomedUpdatedAt] = useState(null);
       const [openRunIds, setOpenRunIds] = useState(new Set());
       const [openLiftIds, setOpenLiftIds] = useState(new Set());
+      const [snowReport, setSnowReport] = useState(null);
+      const [forecast, setForecast] = useState(null);
       const [profile, setProfile] = useState(() => loadProfile());
       const [runHistory, setRunHistory] = useState(() => loadRunHistory());
       const [showIntro, setShowIntro] = useState(false);
@@ -3093,6 +3173,8 @@ const LIFT_COORDS = {
             if (data && Array.isArray(data.openRunIds)) {
               setOpenRunIds(new Set(data.openRunIds));
             }
+            if (data && data.snowReport) setSnowReport(data.snowReport);
+            if (data && Array.isArray(data.forecast)) setForecast(data.forecast);
             if (data && Array.isArray(data.openLiftIds)) {
               setOpenLiftIds(new Set(data.openLiftIds));
             }
@@ -3168,6 +3250,7 @@ const LIFT_COORDS = {
 
               {/* Right: Controls + Route */}
               <div className="lg:col-span-2 space-y-5">
+                <SnowConditions snowReport={snowReport} forecast={forecast} />
                 <RouteConfig onGenerate={handleGenerate} groomedRunIds={groomedRunIds} groomedUpdatedAt={groomedUpdatedAt} openRunIds={openRunIds} openLiftIds={openLiftIds} onReset={profile ? handleReset : null} />
                 <OpenToday openRunIds={openRunIds} openLiftIds={openLiftIds} groomedRunIds={groomedRunIds} />
                 <RouteDisplay
