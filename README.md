@@ -49,6 +49,10 @@ Weighted random walk through the lift/run graph. At each decision point, every c
 ## Daily Mountain Data
 `scripts/update_groomed.py` scrapes `sunvalley.com/the-mountain/mountain-report/` (plain HTML, no JS rendering needed) for every Bald Mountain trail's groomed and open/closed status, maps resort trail names to this app's run IDs (a handful need manual aliases for spelling/punctuation differences — see `NAME_ALIASES`), and writes `groomed-today.json`. A scheduled cloud routine (`claude.ai/code/routines`) runs this every morning at 7am Mountain Time, commits, and pushes — fully hands-off. The app fetches this file at runtime; if it's ever missing or stale, the app just doesn't apply the groomed bonus or open-run filter rather than breaking.
 
+The same page also provides the **snow report** (overnight / 24h / 7-day snowfall, base depth, season total) and a **multi-day forecast**, shown in the app's "Snow on Baldy" panel. These are parsed fail-safe: if that part of the page changes, the script warns but still saves trail/lift data.
+
+**Gotcha:** the scraper runs at 7am, before lifts start turning — at that hour the resort marks today's terrain **"Expected"** (trails) and **"Scheduled"** (lifts), not "Open". Those count as open for the day (see `TRAIL_OPEN_STATUSES` / `LIFT_OPEN_STATUSES`). Checking only for "Open" silently reports zero open terrain every morning.
+
 ## Personalization
 Fully on-device, no server account:
 - First visit asks for a name + username, stored in `localStorage` (`baldy_profile`)
