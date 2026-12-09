@@ -2577,13 +2577,10 @@ const LIFT_COORDS = {
       return (
         <div className="bg-mountain-800 border-b border-slate-700 px-6 py-4">
           <h1 className="text-2xl font-bold tracking-tight">
-            <span className="text-blue-400">Baldy</span> Route Finder
-          </h1>
-          <p className="text-slate-400 text-sm mt-1">
             {profile
               ? `${greetingForHour(new Date().getHours())} ${profile.name}!`
               : "Sun Valley — Bald Mountain"}
-          </p>
+          </h1>
         </div>
       );
     }
