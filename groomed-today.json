@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T14:11:07.192914+00:00",
+  "updatedAt": "2026-12-11T14:10:57.117118+00:00",
   "groomedRunIds": [
     "1-80",
     "lower-river-run",
@@ -31,45 +31,40 @@
   ],
   "openLiftIds": [
     "gondola",
-    "gondola-christmas"
+    "gondola-christmas",
+    "rr-lookout"
   ],
   "snowReport": {
-    "overnight": 0,
-    "last24h": 0,
-    "last7d": 5,
+    "overnight": 1,
+    "last24h": 1,
+    "last7d": 3,
     "base": 28,
-    "season": 40,
-    "resortUpdated": "Dec 10, 5:30 AM MT"
+    "season": 41,
+    "resortUpdated": "Dec 11, 5:35 AM MT"
   },
   "forecast": [
     {
       "day": "Today",
-      "high": 32,
-      "low": 21,
-      "conditions": "Mostly Cloudy"
-    },
-    {
-      "day": "Friday 11th",
       "high": 25,
-      "low": 10,
+      "low": 9,
       "conditions": "Mostly Sunny"
     },
     {
       "day": "Saturday 12th",
       "high": 16,
-      "low": 3,
+      "low": 1,
       "conditions": "Sunny"
     },
     {
       "day": "Sunday 13th",
       "high": 21,
-      "low": 3,
+      "low": 0,
       "conditions": "Sunny"
     },
     {
       "day": "Monday 14th",
-      "high": 27,
-      "low": 16,
+      "high": 30,
+      "low": 18,
       "conditions": "Mostly Cloudy"
     },
     {
@@ -83,6 +78,12 @@
       "high": 27,
       "low": 12,
       "conditions": "Mostly Sunny"
+    },
+    {
+      "day": "Thursday 17th",
+      "high": 28,
+      "low": 16,
+      "conditions": "Partly Cloudy"
     }
   ]
 }
