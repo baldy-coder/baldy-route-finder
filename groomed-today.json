@@ -1,9 +1,12 @@
 {
-  "updatedAt": "2026-12-11T14:10:57.117118+00:00",
+  "updatedAt": "2026-12-12T14:10:53.170923+00:00",
   "groomedRunIds": [
     "1-80",
+    "lower-picabo-street",
     "lower-river-run",
+    "lower-warm-springs",
     "upper-college",
+    "upper-flying-squirrel",
     "upper-limelight",
     "upper-warm-springs"
   ],
@@ -19,57 +22,57 @@
     "leftys-bowl",
     "little-easter-bowl",
     "lookout-bowl",
+    "lower-picabo-street",
     "lower-river-run",
+    "lower-warm-springs",
     "mayday-bowl",
     "ridge",
     "sigis-bowl",
     "upper-college",
+    "upper-flying-squirrel",
     "upper-holiday",
     "upper-limelight",
     "upper-river-run",
     "upper-warm-springs"
   ],
   "openLiftIds": [
+    "challenger-mid",
+    "challenger-top",
+    "flying-squirrel",
     "gondola",
     "gondola-christmas",
     "rr-lookout"
   ],
   "snowReport": {
-    "overnight": 1,
-    "last24h": 1,
-    "last7d": 3,
+    "overnight": 0,
+    "last24h": 0,
+    "last7d": 1,
     "base": 28,
     "season": 41,
-    "resortUpdated": "Dec 11, 5:35 AM MT"
+    "resortUpdated": "Dec 12, 6:25 AM MT"
   },
   "forecast": [
     {
       "day": "Today",
-      "high": 25,
-      "low": 9,
-      "conditions": "Mostly Sunny"
-    },
-    {
-      "day": "Saturday 12th",
       "high": 16,
       "low": 1,
       "conditions": "Sunny"
     },
     {
       "day": "Sunday 13th",
-      "high": 21,
+      "high": 19,
       "low": 0,
       "conditions": "Sunny"
     },
     {
       "day": "Monday 14th",
       "high": 30,
-      "low": 18,
+      "low": 16,
       "conditions": "Mostly Cloudy"
     },
     {
       "day": "Tuesday 15th",
-      "high": 27,
+      "high": 25,
       "low": 16,
       "conditions": "Cloudy with Moderate/Heavy Snowfall"
     },
@@ -82,6 +85,12 @@
     {
       "day": "Thursday 17th",
       "high": 28,
+      "low": 16,
+      "conditions": "Partly Cloudy"
+    },
+    {
+      "day": "Friday 18th",
+      "high": 27,
       "low": 16,
       "conditions": "Partly Cloudy"
     }
