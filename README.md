@@ -58,7 +58,9 @@ Fully on-device, no server account:
 - First visit asks for a name + username, stored in `localStorage` (`baldy_profile`)
 - A brief full-screen greeting ("Good morning, Otis!") on open, time-of-day aware, fades after ~1.5s
 - 👍/👎 buttons on every run in the itinerary feed into `baldy_run_history` (`localStorage`), which future routes read to favor liked runs, avoid disliked ones, and nudge toward runs never skied before
-- "Wipe my data" (in the config panel, not the header — placing it near the top caused mobile scroll-bounce to make it hard to tap) clears everything and returns to the welcome screen
+- "I'm done skiing" at the bottom of a route logs runs, lifts, and vertical feet for everything through the section you're on (not the whole plan, since people often quit early) into `baldy_ski_days` (`localStorage`). The "My stats" panel shows totals, best day, and recent days; multiple routes logged the same date merge into one day.
+- **Vertical feet** = the sum of each ridden lift's vertical rise (`vertical` on each `LIFTS` entry). Sources are listed in a comment above `LIFTS`: Sun Valley's published figures first, then Lift Blog's spec sheet. `challenger-mid` (1,488') is the one estimate, since no elevation is published for Challenger's mid-station.
+- "Wipe my data" (in the config panel, not the header — placing it near the top caused mobile scroll-bounce to make it hard to tap) clears everything, including logged days, and returns to the welcome screen
 
 ## React Components
 - **App** — top-level state: route result, profile, run history, groomed/open data (fetched on mount)

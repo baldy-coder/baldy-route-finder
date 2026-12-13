@@ -157,19 +157,26 @@
       "little-easter-bowl","easter-bowl"
     ];
 
+    // vertical = feet of vertical rise per ride (≈ the vertical you then ski down), used for stats.
+    // Sources: Sun Valley's own figures where published (Lookout Express 2,673, Christmas 1,354,
+    // Broadway 1,582; gondola 1,977 from the trail map's River Run 5,750' → Roundhouse 7,727'),
+    // otherwise Lift Blog's spec sheet (Challenger 3,138, Flying Squirrel 2,362, Frenchman's 1,502,
+    // River Run 619, Seattle Ridge 1,314, Mayday 1,739). Combo lifts sum their stages.
+    // challenger-mid is an ESTIMATE: the mid-station sits at the old Greyhawk lift's top, so it
+    // uses that lift's 1,488' rise — no published elevation exists for it.
     const LIFTS = {
-      "challenger-top":    { id:"challenger-top",    name:"Challenger Express (to summit)", time:9,  base:"warm-springs-base",         topRuns:SUMMIT_RUNS },
-      "challenger-mid":    { id:"challenger-mid",    name:"Challenger Express (to mid)",    time:5,  base:"warm-springs-base",         topRuns:["upper-greyhawk","upper-hemingway","upper-cozy"] },
-      "flying-squirrel":   { id:"flying-squirrel",   name:"Flying Squirrel Express",       time:7,  base:"warm-springs-base",         topRuns:["lower-college","upper-flying-squirrel","upper-picabo-street"] },
-      "frenchmans":        { id:"frenchmans",        name:"Frenchman's",                   time:6,  base:"frenchmans-base",           topRuns:["lower-college"] },
-      "rr-lookout":        { id:"rr-lookout",        name:"River Run Express → Lookout",   time:14, base:"river-run-base",            topRuns:SUMMIT_RUNS },
-      "gondola-christmas": { id:"gondola-christmas", name:"Gondola → Christmas Lift",      time:18, base:"river-run-base",            topRuns:SUMMIT_RUNS },
-      "gondola":           { id:"gondola",           name:"Gondola (get off before Christmas Lift)", time:9, base:"river-run-base",  topRuns:["roundhouse-slope"] },
-      "broadway-express":  { id:"broadway-express",  name:"Broadway Express",              time:7,  base:"lower-broadway-base",       topRuns:["upper-canyon","gun-tower-lane"] },
-      "broadway-christmas":{ id:"broadway-christmas",name:"Broadway Express → Christmas Lift", time:15, base:"lower-broadway-base",  topRuns:SUMMIT_RUNS },
-      "gondola-seattle":   { id:"gondola-seattle",   name:"Gondola → Gun Tower → Seattle Ridge", time:15, base:"river-run-base", topRuns:["gretchens-gold","muffys-medals","christins-silver","leigh-lane","sunrise-bowl"] },
-      "seattle-ridge":     { id:"seattle-ridge",     name:"Seattle Ridge Express",         time:5,  base:"seattle-ridge-express-base", topRuns:["gretchens-gold","muffys-medals","christins-silver","leigh-lane","sunrise-bowl"] },
-      "mayday-express":    { id:"mayday-express",    name:"Mayday Express",               time:6,  base:"mayday-express-base",       topRuns:["bowl-lane"] },
+      "challenger-top":    { id:"challenger-top",    name:"Challenger Express (to summit)", time:9,  vertical:3138, base:"warm-springs-base",         topRuns:SUMMIT_RUNS },
+      "challenger-mid":    { id:"challenger-mid",    name:"Challenger Express (to mid)",    time:5,  vertical:1488, base:"warm-springs-base",         topRuns:["upper-greyhawk","upper-hemingway","upper-cozy"] },
+      "flying-squirrel":   { id:"flying-squirrel",   name:"Flying Squirrel Express",       time:7,  vertical:2362, base:"warm-springs-base",         topRuns:["lower-college","upper-flying-squirrel","upper-picabo-street"] },
+      "frenchmans":        { id:"frenchmans",        name:"Frenchman's",                   time:6,  vertical:1502, base:"frenchmans-base",           topRuns:["lower-college"] },
+      "rr-lookout":        { id:"rr-lookout",        name:"River Run Express → Lookout",   time:14, vertical:619 + 2673, base:"river-run-base",      topRuns:SUMMIT_RUNS },
+      "gondola-christmas": { id:"gondola-christmas", name:"Gondola → Christmas Lift",      time:18, vertical:1977 + 1354, base:"river-run-base",     topRuns:SUMMIT_RUNS },
+      "gondola":           { id:"gondola",           name:"Gondola (get off before Christmas Lift)", time:9, vertical:1977, base:"river-run-base", topRuns:["roundhouse-slope"] },
+      "broadway-express":  { id:"broadway-express",  name:"Broadway Express",              time:7,  vertical:1582, base:"lower-broadway-base",       topRuns:["upper-canyon","gun-tower-lane"] },
+      "broadway-christmas":{ id:"broadway-christmas",name:"Broadway Express → Christmas Lift", time:15, vertical:1582 + 1354, base:"lower-broadway-base", topRuns:SUMMIT_RUNS },
+      "gondola-seattle":   { id:"gondola-seattle",   name:"Gondola → Gun Tower → Seattle Ridge", time:15, vertical:1977 + 1314, base:"river-run-base", topRuns:["gretchens-gold","muffys-medals","christins-silver","leigh-lane","sunrise-bowl"] },
+      "seattle-ridge":     { id:"seattle-ridge",     name:"Seattle Ridge Express",         time:5,  vertical:1314, base:"seattle-ridge-express-base", topRuns:["gretchens-gold","muffys-medals","christins-silver","leigh-lane","sunrise-bowl"] },
+      "mayday-express":    { id:"mayday-express",    name:"Mayday Express",               time:6,  vertical:1739, base:"mayday-express-base",       topRuns:["bowl-lane"] },
     };
 
     /* ================================================================
@@ -2351,6 +2358,37 @@ const LIFT_COORDS = {
       try { localStorage.setItem(HISTORY_KEY, JSON.stringify(history)); } catch (e) {}
     }
 
+    const DAYS_KEY = "baldy_ski_days"; // [{ date: "YYYY-MM-DD", loggedAt, runs, lifts, vertical }]
+
+    function loadSkiDays() {
+      try {
+        const raw = localStorage.getItem(DAYS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) { return []; }
+    }
+
+    function saveSkiDays(days) {
+      try { localStorage.setItem(DAYS_KEY, JSON.stringify(days)); } catch (e) {}
+    }
+
+    function localDateKey(d) {
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    // Stats for everything up to and including the section the skier is on now.
+    function statsThroughSection(steps, sections, sectionIdx) {
+      const included = new Set();
+      sections.slice(0, sectionIdx + 1).forEach(s => s.stepIndices.forEach(i => included.add(i)));
+      let runs = 0, lifts = 0, vertical = 0;
+      steps.forEach((step, i) => {
+        if (!included.has(i)) return;
+        if (step.type === 'run') runs++;
+        if (step.type === 'lift') { lifts++; vertical += LIFTS[step.id]?.vertical || 0; }
+      });
+      return { runs, lifts, vertical };
+    }
+
     function greetingForHour(hour) {
       if (hour < 5) return "Up late,";
       if (hour < 12) return "Good morning,";
@@ -2763,7 +2801,7 @@ const LIFT_COORDS = {
       );
     }
 
-    function RouteDisplay({ result, hoveredRunId, onHoverRun, sections, stepToSection, activeSectionIdx, setActiveSectionIdx, runHistory, onSetFeedback }) {
+    function RouteDisplay({ result, hoveredRunId, onHoverRun, sections, stepToSection, activeSectionIdx, setActiveSectionIdx, runHistory, onSetFeedback, onLogDay, dayLogged }) {
       if (!result) return null;
       const totalSections = sections.length;
       const canPrev = activeSectionIdx > 0;
@@ -2897,6 +2935,24 @@ const LIFT_COORDS = {
             Ending at <span className="text-white font-medium">{BASES[result.stats.endBase]?.name || result.stats.endBase}</span>
             {' '}&middot; Total: {formatTime(result.stats.totalTime)} ({Math.round(result.stats.totalSkiTime)} min skiing, {Math.round(result.stats.totalLiftTime)} min on lifts)
           </div>
+
+          {/* Done skiing — logs everything through the current section */}
+          {totalSections > 0 && (() => {
+            const preview = statsThroughSection(result.steps, sections, activeSectionIdx);
+            return (
+              <div className="mt-4">
+                <button onClick={() => onLogDay(preview)} disabled={dayLogged}
+                  className="w-full bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-700 disabled:text-slate-400 text-white font-semibold py-3 rounded-xl transition-colors">
+                  {dayLogged ? 'Day logged ✓' : "I'm done skiing"}
+                </button>
+                {!dayLogged && (
+                  <div className="text-xs text-slate-500 mt-2 text-center">
+                    Logs sections 1–{activeSectionIdx + 1}: {preview.runs} runs · {preview.lifts} lifts · ≈{preview.vertical.toLocaleString()} vertical ft
+                  </div>
+                )}
+              </div>
+            );
+          })()}
         </div>
       );
     }
@@ -3050,6 +3106,106 @@ const LIFT_COORDS = {
       );
     }
 
+    function DayLoggedModal({ day, onClose }) {
+      return (
+        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4" onClick={onClose}>
+          <div className="bg-mountain-800 rounded-xl p-6 border border-slate-700 max-w-sm w-full text-center fade-in" onClick={e => e.stopPropagation()}>
+            <div className="text-4xl mb-2">🎿</div>
+            <h2 className="text-xl font-bold mb-4">Nice day on Baldy!</h2>
+            <div className="grid grid-cols-3 gap-2 mb-5">
+              <div className="bg-slate-700/50 rounded-lg py-3">
+                <div className="text-2xl font-bold text-blue-300">{day.runs}</div>
+                <div className="text-xs text-slate-400">runs</div>
+              </div>
+              <div className="bg-slate-700/50 rounded-lg py-3">
+                <div className="text-2xl font-bold text-blue-300">{day.lifts}</div>
+                <div className="text-xs text-slate-400">lifts</div>
+              </div>
+              <div className="bg-slate-700/50 rounded-lg py-3">
+                <div className="text-2xl font-bold text-blue-300">{(day.vertical / 1000).toFixed(1)}k</div>
+                <div className="text-xs text-slate-400">vertical ft</div>
+              </div>
+            </div>
+            <button onClick={onClose}
+              className="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 rounded-xl transition-colors">
+              Done
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    function MyStats({ skiDays }) {
+      const [expanded, setExpanded] = useState(false);
+
+      // Multiple routes logged on the same date count as one ski day
+      const byDate = useMemo(() => {
+        const m = {};
+        for (const d of skiDays) {
+          const cur = m[d.date] || { date: d.date, runs: 0, lifts: 0, vertical: 0 };
+          cur.runs += d.runs; cur.lifts += d.lifts; cur.vertical += d.vertical;
+          m[d.date] = cur;
+        }
+        return Object.values(m).sort((a, b) => b.date.localeCompare(a.date));
+      }, [skiDays]);
+
+      const totals = byDate.reduce((t, d) => ({
+        runs: t.runs + d.runs, lifts: t.lifts + d.lifts, vertical: t.vertical + d.vertical,
+      }), { runs: 0, lifts: 0, vertical: 0 });
+      const best = byDate.reduce((b, d) => (!b || d.vertical > b.vertical ? d : b), null);
+
+      const prettyDate = (key) => new Date(key + 'T12:00:00').toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+
+      return (
+        <div className="bg-mountain-800 rounded-xl p-5 border border-slate-700">
+          <button onClick={() => setExpanded(e => !e)}
+            className="w-full flex items-center justify-between text-left">
+            <h2 className="text-lg font-semibold">My stats</h2>
+            <span className="text-xs text-slate-400 flex items-center gap-1.5">
+              {expanded ? 'Hide' : byDate.length ? `${byDate.length} day${byDate.length === 1 ? '' : 's'} · ${totals.vertical.toLocaleString()} ft` : 'No days logged yet'}
+              <span style={{display:'inline-block', transition:'transform 0.2s ease', transform: expanded ? 'rotate(180deg)' : 'rotate(0deg)'}}>▾</span>
+            </span>
+          </button>
+
+          {expanded && (
+            <div className="mt-3 fade-in">
+              {byDate.length === 0 ? (
+                <div className="text-sm text-slate-500 py-4 text-center">
+                  Tap "I'm done skiing" at the end of a route to log your day.
+                </div>
+              ) : (
+                <>
+                  <div className="grid grid-cols-4 gap-2 mb-4">
+                    {[['Days', byDate.length], ['Runs', totals.runs], ['Lifts', totals.lifts], ['Vert ft', totals.vertical.toLocaleString()]].map(([label, v]) => (
+                      <div key={label} className="bg-slate-700/50 rounded-lg py-2 text-center">
+                        <div className="text-lg font-bold text-blue-300">{v}</div>
+                        <div className="text-[11px] text-slate-400">{label}</div>
+                      </div>
+                    ))}
+                  </div>
+                  {best && (
+                    <div className="text-sm text-slate-300 mb-3">
+                      🏆 Best day: <span className="text-white font-medium">{prettyDate(best.date)}</span> — {best.vertical.toLocaleString()} ft
+                    </div>
+                  )}
+                  <div className="text-xs text-slate-400 uppercase tracking-wide mb-2">Recent days</div>
+                  <div className="space-y-1 max-h-[220px] overflow-y-auto pr-1">
+                    {byDate.map(d => (
+                      <div key={d.date} className="flex items-center justify-between py-1.5 px-2 rounded-md bg-slate-700/30 text-sm">
+                        <span>{prettyDate(d.date)}</span>
+                        <span className="text-slate-400 text-xs">{d.runs} runs · {d.lifts} lifts · {d.vertical.toLocaleString()} ft</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="text-[11px] text-slate-500 mt-3">Vertical is estimated from each lift's vertical rise.</div>
+                </>
+              )}
+            </div>
+          )}
+        </div>
+      );
+    }
+
     function RunSearch() {
       const [query, setQuery] = useState("");
       const [filterDiff, setFilterDiff] = useState("all");
@@ -3127,6 +3283,21 @@ const LIFT_COORDS = {
       const [profile, setProfile] = useState(() => loadProfile());
       const [runHistory, setRunHistory] = useState(() => loadRunHistory());
       const [showIntro, setShowIntro] = useState(false);
+      const [skiDays, setSkiDays] = useState(() => loadSkiDays());
+      const [dayLogged, setDayLogged] = useState(false); // per generated route, so it can't be double-logged
+      const [loggedDay, setLoggedDay] = useState(null);  // drives the "Nice day" pop-up
+
+      const handleLogDay = useCallback((stats) => {
+        if (stats.runs === 0 && stats.lifts === 0) return;
+        const entry = { date: localDateKey(new Date()), loggedAt: new Date().toISOString(), ...stats };
+        setSkiDays(prev => {
+          const next = [...prev, entry];
+          saveSkiDays(next);
+          return next;
+        });
+        setDayLogged(true);
+        setLoggedDay(entry);
+      }, []);
 
       useEffect(() => {
         if (profile) setShowIntro(true);
@@ -3142,13 +3313,15 @@ const LIFT_COORDS = {
       }, []);
 
       const handleReset = useCallback(() => {
-        if (!window.confirm("Wipe your name and all liked/disliked runs from this device? This can't be undone.")) return;
+        if (!window.confirm("Wipe your name, liked/disliked runs, and all logged ski days from this device? This can't be undone.")) return;
         try {
           localStorage.removeItem(PROFILE_KEY);
           localStorage.removeItem(HISTORY_KEY);
+          localStorage.removeItem(DAYS_KEY);
         } catch (e) {}
         setProfile(null);
         setRunHistory({});
+        setSkiDays([]);
       }, []);
 
       useEffect(() => {
@@ -3216,6 +3389,7 @@ const LIFT_COORDS = {
           stats: { ...result.stats, totalTime: result.stats.totalTime + addedTime }
         });
         setActiveSectionIdx(0);
+        setDayLogged(false);
 
         // Record that these runs have now been skied, so future routes can
         // favor truly-untried runs for the "try something new" nudge
@@ -3235,6 +3409,7 @@ const LIFT_COORDS = {
         <div className="min-h-screen">
           {showIntro && profile && <GreetingIntro profile={profile} onDone={() => setShowIntro(false)} />}
           {!profile && <WelcomeModal onComplete={(p) => { saveProfile(p); setProfile(p); }} />}
+          {loggedDay && <DayLoggedModal day={loggedDay} onClose={() => setLoggedDay(null)} />}
           {showEditor && <MapEditor onClose={() => setShowEditor(false)} />}
           <Header profile={profile} />
           <div className="max-w-7xl mx-auto px-4 py-6">
@@ -3260,7 +3435,10 @@ const LIFT_COORDS = {
                   setActiveSectionIdx={setActiveSectionIdx}
                   runHistory={runHistory}
                   onSetFeedback={handleSetFeedback}
+                  onLogDay={handleLogDay}
+                  dayLogged={dayLogged}
                 />
+                <MyStats skiDays={skiDays} />
                 <RunSearch />
               </div>
             </div>
