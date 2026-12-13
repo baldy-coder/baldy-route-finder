@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T14:10:53.170923+00:00",
+  "updatedAt": "2026-12-13T14:10:54.328730+00:00",
   "groomedRunIds": [
     "1-80",
     "lower-picabo-street",
@@ -12,6 +12,7 @@
   ],
   "openRunIds": [
     "1-80",
+    "arnolds-run",
     "blue-grouse",
     "bowl-lane",
     "christmas-bowl",
@@ -22,16 +23,20 @@
     "leftys-bowl",
     "little-easter-bowl",
     "lookout-bowl",
+    "lower-flying-squirrel",
     "lower-picabo-street",
     "lower-river-run",
     "lower-warm-springs",
     "mayday-bowl",
+    "mid-limelight",
+    "mid-picabo-street",
     "ridge",
     "sigis-bowl",
     "upper-college",
     "upper-flying-squirrel",
     "upper-holiday",
     "upper-limelight",
+    "upper-picabo-street",
     "upper-river-run",
     "upper-warm-springs"
   ],
@@ -49,17 +54,11 @@
     "last7d": 1,
     "base": 28,
     "season": 41,
-    "resortUpdated": "Dec 12, 6:25 AM MT"
+    "resortUpdated": "Dec 13, 5:01 AM MT"
   },
   "forecast": [
     {
       "day": "Today",
-      "high": 16,
-      "low": 1,
-      "conditions": "Sunny"
-    },
-    {
-      "day": "Sunday 13th",
       "high": 19,
       "low": 0,
       "conditions": "Sunny"
@@ -68,31 +67,37 @@
       "day": "Monday 14th",
       "high": 30,
       "low": 16,
-      "conditions": "Mostly Cloudy"
+      "conditions": "Partly Cloudy"
     },
     {
       "day": "Tuesday 15th",
-      "high": 25,
-      "low": 16,
+      "high": 23,
+      "low": 10,
       "conditions": "Cloudy with Moderate/Heavy Snowfall"
     },
     {
       "day": "Wednesday 16th",
       "high": 27,
-      "low": 12,
+      "low": 10,
       "conditions": "Mostly Sunny"
     },
     {
       "day": "Thursday 17th",
       "high": 28,
-      "low": 16,
+      "low": 18,
       "conditions": "Partly Cloudy"
     },
     {
       "day": "Friday 18th",
-      "high": 27,
+      "high": 28,
       "low": 16,
       "conditions": "Partly Cloudy"
+    },
+    {
+      "day": "Saturday 19th",
+      "high": 30,
+      "low": 21,
+      "conditions": "Cloudy with Moderate/Heavy Snowfall"
     }
   ]
 }
