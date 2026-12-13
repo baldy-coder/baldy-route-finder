@@ -2453,8 +2453,8 @@ const LIFT_COORDS = {
       };
 
       return (
-        <div className="rounded-xl overflow-hidden border border-slate-700 bg-mountain-900 flex items-center justify-center h-[48vh] lg:h-auto">
-          <div style={{position:'relative', aspectRatio:'2600 / 1467', maxWidth:'100%', maxHeight:'100%', width:'100%'}}>
+        <div className="rounded-xl overflow-hidden border border-slate-700">
+          <div style={{position:'relative', aspectRatio:'2600 / 1467', width:'100%'}}>
             <img src="trail-map.jpg" alt="Bald Mountain Trail Map"
               className="w-full h-full" style={{display:'block', objectFit:'contain'}} />
             <svg
@@ -2660,7 +2660,7 @@ const LIFT_COORDS = {
       );
     }
 
-    function RouteConfig({ onGenerate, groomedRunIds, groomedUpdatedAt, openRunIds, openLiftIds, onReset }) {
+    function RouteConfig({ onGenerate, groomedRunIds, groomedUpdatedAt, openRunIds, openLiftIds, onReset, collapsed, onExpand }) {
       const [diff, setDiff] = useState("greens-and-blues");
       const [hours, setHours] = useState(3);
       const [startBase, setStartBase] = useState("river-run-base");
@@ -2672,6 +2672,27 @@ const LIFT_COORDS = {
       const handleGenerate = () => {
         onGenerate({ diff, totalMinutes: hours * 60, startBase, groomPref, bathroomEnabled, bathroomInterval, lunchEnabled });
       };
+
+      if (collapsed) {
+        const summary = [
+          PREF_LABELS[diff],
+          `${hours % 1 === 0 ? hours : hours.toFixed(1)} hr${hours !== 1 ? 's' : ''}`,
+          BASES[startBase]?.name.replace(' Base', ''),
+          groomPref !== 'no-preference' ? GROOM_PREF_LABELS[groomPref].replace('Prefer ', '') : null,
+        ].filter(Boolean).join(' · ');
+        return (
+          <div className="bg-mountain-800 rounded-xl px-5 py-3 border border-slate-700 flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="text-xs text-slate-400">Your plan</div>
+              <div className="text-sm font-medium truncate">{summary}</div>
+            </div>
+            <button onClick={onExpand}
+              className="flex-shrink-0 text-sm px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 transition-colors font-medium">
+              Change
+            </button>
+          </div>
+        );
+      }
 
       return (
         <div className="bg-mountain-800 rounded-xl p-5 border border-slate-700">
@@ -3285,6 +3306,7 @@ const LIFT_COORDS = {
       const [showIntro, setShowIntro] = useState(false);
       const [skiDays, setSkiDays] = useState(() => loadSkiDays());
       const [dayLogged, setDayLogged] = useState(false); // per generated route, so it can't be double-logged
+      const [configCollapsed, setConfigCollapsed] = useState(false);
       const [loggedDay, setLoggedDay] = useState(null);  // drives the "Nice day" pop-up
 
       const handleLogDay = useCallback((stats) => {
@@ -3390,6 +3412,7 @@ const LIFT_COORDS = {
         });
         setActiveSectionIdx(0);
         setDayLogged(false);
+        setConfigCollapsed(true);
 
         // Record that these runs have now been skied, so future routes can
         // favor truly-untried runs for the "try something new" nudge
@@ -3423,7 +3446,8 @@ const LIFT_COORDS = {
               {/* Right: Controls + Route */}
               <div className="lg:col-span-2 space-y-5">
                 <SnowConditions snowReport={snowReport} forecast={forecast} />
-                <RouteConfig onGenerate={handleGenerate} groomedRunIds={groomedRunIds} groomedUpdatedAt={groomedUpdatedAt} openRunIds={openRunIds} openLiftIds={openLiftIds} onReset={profile ? handleReset : null} />
+                <RouteConfig onGenerate={handleGenerate} groomedRunIds={groomedRunIds} groomedUpdatedAt={groomedUpdatedAt} openRunIds={openRunIds} openLiftIds={openLiftIds} onReset={profile ? handleReset : null}
+                  collapsed={configCollapsed} onExpand={() => setConfigCollapsed(false)} />
                 <OpenToday openRunIds={openRunIds} openLiftIds={openLiftIds} groomedRunIds={groomedRunIds} />
                 <RouteDisplay
                   result={routeResult}
