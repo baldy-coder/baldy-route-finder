@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T14:10:59.015497+00:00",
+  "updatedAt": "2026-12-16T14:11:07.347795+00:00",
   "groomedRunIds": [
     "1-80",
     "lower-picabo-street",
@@ -50,54 +50,54 @@
   ],
   "snowReport": {
     "overnight": 0,
-    "last24h": 0,
-    "last7d": 1,
-    "base": 28,
-    "season": 41,
-    "resortUpdated": "Dec 15, 5:11 AM MT"
+    "last24h": 1,
+    "last7d": 2,
+    "base": 29,
+    "season": 42,
+    "resortUpdated": "Dec 16, 5:21 AM MT"
   },
   "forecast": [
     {
       "day": "Today",
-      "high": 21,
-      "low": 9,
-      "conditions": "Cloudy with Moderate/Heavy Snowfall"
-    },
-    {
-      "day": "Wednesday 16th",
-      "high": 21,
-      "low": 7,
+      "high": 19,
+      "low": 3,
       "conditions": "Sunny"
     },
     {
       "day": "Thursday 17th",
-      "high": 21,
-      "low": 10,
-      "conditions": "Partly Cloudy"
+      "high": 23,
+      "low": 9,
+      "conditions": "Sunny"
     },
     {
       "day": "Friday 18th",
-      "high": 25,
+      "high": 27,
       "low": 12,
       "conditions": "Mostly Cloudy"
     },
     {
       "day": "Saturday 19th",
+      "high": 30,
+      "low": 27,
+      "conditions": "Cloudy with Moderate/Heavy Snowfall"
+    },
+    {
+      "day": "Sunday 20th",
       "high": 28,
       "low": 25,
       "conditions": "Cloudy with Moderate/Heavy Snowfall"
     },
     {
-      "day": "Sunday 20th",
-      "high": 30,
-      "low": 25,
+      "day": "Monday 21st",
+      "high": 23,
+      "low": 3,
       "conditions": "Cloudy with Moderate/Heavy Snowfall"
     },
     {
-      "day": "Monday 21st",
-      "high": 25,
-      "low": 12,
-      "conditions": "Cloudy with Moderate/Heavy Snowfall"
+      "day": "Tuesday 22nd",
+      "high": 9,
+      "low": 1,
+      "conditions": "Sunny"
     }
   ]
 }
