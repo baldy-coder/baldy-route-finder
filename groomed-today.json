@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T14:01:02.585372+00:00",
+  "updatedAt": "2026-12-18T15:59:14.658014+00:00",
   "groomedRunIds": [
     "1-80",
     "lower-college",
@@ -53,53 +53,61 @@
   "openLiftIds": [
     "challenger-mid",
     "challenger-top",
+    "flying-squirrel",
     "gondola",
     "gondola-christmas",
     "rr-lookout"
   ],
-  "snowReport": null,
+  "snowReport": {
+    "overnight": 0,
+    "last24h": 0,
+    "last7d": 1,
+    "base": 29,
+    "season": 42,
+    "resortUpdated": "Dec 18, 5:49 AM MT"
+  },
   "forecast": [
     {
       "day": "Today",
       "high": 28,
       "low": 14,
-      "conditions": ""
+      "conditions": "Cloudy with Moderate/Heavy Snowfall"
     },
     {
       "day": "Saturday 19th",
       "high": 30,
       "low": 27,
-      "conditions": ""
+      "conditions": "Cloudy with Moderate/Heavy Snowfall"
     },
     {
       "day": "Sunday 20th",
       "high": 30,
       "low": 27,
-      "conditions": ""
+      "conditions": "Cloudy with Moderate/Heavy Snowfall"
     },
     {
       "day": "Monday 21st",
       "high": 27,
       "low": 5,
-      "conditions": ""
+      "conditions": "Cloudy with Moderate/Heavy Snowfall"
     },
     {
       "day": "Tuesday 22nd",
       "high": 9,
       "low": -2,
-      "conditions": ""
+      "conditions": "Sunny"
     },
     {
       "day": "Wednesday 23rd",
       "high": 10,
       "low": -4,
-      "conditions": ""
+      "conditions": "Sunny"
     },
     {
       "day": "Thursday 24th",
       "high": 18,
       "low": 5,
-      "conditions": ""
+      "conditions": "Sunny"
     }
   ]
 }

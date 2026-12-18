@@ -230,7 +230,17 @@ INCHES = r'(?:&#8221;|&rdquo;|”|")'
 
 
 def get_snow_report(html):
-    section = extract_section(html, "report-bald", "report-dollar")
+    # The resort renamed this tab once (Dec 2026: "report-bald" -> "header-report-bald"),
+    # so try both. extract_section takes the first match, which is the copy with numbers.
+    section = None
+    for tab, other in [("header-report-bald", "header-report-dollar"), ("report-bald", "report-dollar")]:
+        try:
+            section = extract_section(html, tab, other)
+            break
+        except RuntimeError:
+            continue
+    if section is None:
+        raise RuntimeError("Could not find the snow report section on page")
     report = {}
     pattern = (r'<p class="mc__num mc__num-sm">\s*(\d+(?:\.\d+)?)\s*' + INCHES +
                r'\s*</p>\s*</div>\s*<p class="mc__heading mc__h4">\s*([^<]+?)\s*</p>')
@@ -253,17 +263,19 @@ def get_forecast(html):
         day = re.search(r'<h3 class="mc__heading mc__h3">\s*([^<]+?)\s*</h3>', chunk)
         high = re.search(r'High</h4>\s*<p class="mc__num mc__num-sm">\s*(-?\d+)', chunk)
         low = re.search(r'Low</h4>\s*<p class="mc__num mc__num-sm">\s*(-?\d+)', chunk)
-        cond = re.search(r'<p class="mc__heading mc__h4">\s*([^<]+?)\s*</p>', chunk)
+        cond = re.search(r'<(p|h4) class="mc__heading mc__h4">\s*([^<]+?)\s*</\1>', chunk)
         if not (day and high and low):
             continue
         days.append({
             "day": html_lib.unescape(day.group(1)),
             "high": int(high.group(1)),
             "low": int(low.group(1)),
-            "conditions": html_lib.unescape(cond.group(1)) if cond else "",
+            "conditions": html_lib.unescape(cond.group(2)) if cond else "",
         })
     if not days:
         raise RuntimeError("No forecast days found in forecast section")
+    if not any(d["conditions"] for d in days):
+        raise RuntimeError("Forecast parsed but every day's conditions are blank — markup likely changed")
     return days
 
 
@@ -318,17 +330,24 @@ def main():
     open_lift_ids, lift_unmatched, total_lifts = get_open_lift_ids(html)
 
     # Weather is nice-to-have: a parse failure here shouldn't block the trail/lift
-    # data that routing depends on.
+    # data that routing depends on. On failure, keep the last good value rather than
+    # overwriting it with null (stale weather beats a blank panel).
+    out_path = os.path.join(REPO_ROOT, "groomed-today.json")
+    try:
+        with open(out_path) as f:
+            previous = json.load(f)
+    except Exception:
+        previous = {}
     try:
         snow_report = get_snow_report(html)
     except Exception as e:
-        snow_report = None
-        print(f"WARNING: couldn't parse snow report: {e}")
+        snow_report = previous.get("snowReport")
+        print(f"WARNING: couldn't parse snow report ({e}); kept previous value")
     try:
         forecast = get_forecast(html)
     except Exception as e:
-        forecast = None
-        print(f"WARNING: couldn't parse forecast: {e}")
+        forecast = previous.get("forecast")
+        print(f"WARNING: couldn't parse forecast ({e}); kept previous value")
 
     output = {
         "updatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -338,7 +357,6 @@ def main():
         "snowReport": snow_report,
         "forecast": forecast,
     }
-    out_path = os.path.join(REPO_ROOT, "groomed-today.json")
     with open(out_path, "w") as f:
         json.dump(output, f, indent=2)
         f.write("\n")
