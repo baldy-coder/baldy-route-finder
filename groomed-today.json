@@ -1,11 +1,13 @@
 {
-  "updatedAt": "2026-12-17T14:00:59.164070+00:00",
+  "updatedAt": "2026-12-18T14:01:02.585372+00:00",
   "groomedRunIds": [
     "1-80",
+    "lower-college",
     "lower-picabo-street",
     "lower-river-run",
     "lower-warm-springs",
     "mid-river-run",
+    "sunset-strip",
     "upper-college",
     "upper-flying-squirrel",
     "upper-limelight",
@@ -19,23 +21,30 @@
     "christmas-ridge",
     "cut-off",
     "easter-bowl",
+    "graduate",
     "kaitlyns-bowl",
     "leftys-bowl",
     "little-easter-bowl",
     "lookout-bowl",
+    "lower-college",
     "lower-flying-squirrel",
     "lower-picabo-street",
     "lower-river-run",
     "lower-warm-springs",
     "mayday-bowl",
+    "mid-holiday",
     "mid-limelight",
     "mid-picabo-street",
     "mid-river-run",
     "ridge",
     "sigis-bowl",
+    "sunset-strip",
+    "upper-can-can",
     "upper-college",
     "upper-flying-squirrel",
+    "upper-french-dip",
     "upper-holiday",
+    "upper-janss-pass",
     "upper-limelight",
     "upper-picabo-street",
     "upper-river-run",
@@ -48,56 +57,49 @@
     "gondola-christmas",
     "rr-lookout"
   ],
-  "snowReport": {
-    "overnight": 0,
-    "last24h": 0,
-    "last7d": 2,
-    "base": 29,
-    "season": 42,
-    "resortUpdated": "Dec 17, 5:37 AM MT"
-  },
+  "snowReport": null,
   "forecast": [
     {
       "day": "Today",
-      "high": 23,
-      "low": 9,
-      "conditions": "Mostly Sunny"
-    },
-    {
-      "day": "Friday 18th",
       "high": 28,
-      "low": 10,
-      "conditions": "Mostly Cloudy"
+      "low": 14,
+      "conditions": ""
     },
     {
       "day": "Saturday 19th",
       "high": 30,
       "low": 27,
-      "conditions": "Cloudy with Moderate/Heavy Snowfall"
+      "conditions": ""
     },
     {
       "day": "Sunday 20th",
-      "high": 34,
+      "high": 30,
       "low": 27,
-      "conditions": "Mostly Cloudy"
+      "conditions": ""
     },
     {
       "day": "Monday 21st",
-      "high": 25,
-      "low": 7,
-      "conditions": "Cloudy with Moderate/Heavy Snowfall"
+      "high": 27,
+      "low": 5,
+      "conditions": ""
     },
     {
       "day": "Tuesday 22nd",
-      "high": 16,
-      "low": 0,
-      "conditions": "Sunny"
+      "high": 9,
+      "low": -2,
+      "conditions": ""
     },
     {
       "day": "Wednesday 23rd",
-      "high": 16,
-      "low": -2,
-      "conditions": "Sunny"
+      "high": 10,
+      "low": -4,
+      "conditions": ""
+    },
+    {
+      "day": "Thursday 24th",
+      "high": 18,
+      "low": 5,
+      "conditions": ""
     }
   ]
 }
