@@ -1,12 +1,14 @@
 {
-  "updatedAt": "2026-12-18T15:59:14.658014+00:00",
+  "updatedAt": "2026-12-19T14:00:54.490323+00:00",
   "groomedRunIds": [
     "1-80",
+    "blue-grouse",
     "lower-college",
     "lower-picabo-street",
     "lower-river-run",
     "lower-warm-springs",
     "mid-river-run",
+    "ridge",
     "sunset-strip",
     "upper-college",
     "upper-flying-squirrel",
@@ -16,6 +18,7 @@
   "openRunIds": [
     "1-80",
     "arnolds-run",
+    "blue-grouse",
     "bowl-lane",
     "christmas-bowl",
     "christmas-ridge",
@@ -59,55 +62,55 @@
     "rr-lookout"
   ],
   "snowReport": {
-    "overnight": 0,
-    "last24h": 0,
-    "last7d": 1,
+    "overnight": 1.5,
+    "last24h": 1.5,
+    "last7d": 2.5,
     "base": 29,
-    "season": 42,
-    "resortUpdated": "Dec 18, 5:49 AM MT"
+    "season": 43.5,
+    "resortUpdated": "Dec 19, 5:43 AM MT"
   },
   "forecast": [
     {
       "day": "Today",
-      "high": 28,
-      "low": 14,
-      "conditions": "Cloudy with Moderate/Heavy Snowfall"
-    },
-    {
-      "day": "Saturday 19th",
-      "high": 30,
+      "high": 32,
       "low": 27,
       "conditions": "Cloudy with Moderate/Heavy Snowfall"
     },
     {
       "day": "Sunday 20th",
-      "high": 30,
+      "high": 32,
       "low": 27,
-      "conditions": "Cloudy with Moderate/Heavy Snowfall"
+      "conditions": "Mostly Cloudy"
     },
     {
       "day": "Monday 21st",
-      "high": 27,
+      "high": 28,
       "low": 5,
       "conditions": "Cloudy with Moderate/Heavy Snowfall"
     },
     {
       "day": "Tuesday 22nd",
       "high": 9,
-      "low": -2,
+      "low": -4,
       "conditions": "Sunny"
     },
     {
       "day": "Wednesday 23rd",
       "high": 10,
-      "low": -4,
+      "low": -6,
       "conditions": "Sunny"
     },
     {
       "day": "Thursday 24th",
       "high": 18,
-      "low": 5,
+      "low": 1,
       "conditions": "Sunny"
+    },
+    {
+      "day": "Friday 25th",
+      "high": 21,
+      "low": 12,
+      "conditions": "Cloudy with Moderate/Heavy Snowfall"
     }
   ]
 }
