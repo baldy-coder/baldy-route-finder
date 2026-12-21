@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T14:00:56.869618+00:00",
+  "updatedAt": "2026-12-21T14:01:03.050697+00:00",
   "groomedRunIds": [
     "1-80",
     "blue-grouse",
@@ -63,29 +63,23 @@
   ],
   "snowReport": {
     "overnight": 1,
-    "last24h": 3.5,
-    "last7d": 6,
+    "last24h": 1,
+    "last7d": 7,
     "base": 32,
-    "season": 47,
-    "resortUpdated": "Dec 20, 5:19 AM MT"
+    "season": 48,
+    "resortUpdated": "Dec 21, 5:13 AM MT"
   },
   "forecast": [
     {
       "day": "Today",
-      "high": 34,
-      "low": 27,
-      "conditions": "Mostly Cloudy"
-    },
-    {
-      "day": "Monday 21st",
       "high": 28,
-      "low": 5,
+      "low": 7,
       "conditions": "Cloudy with Moderate/Heavy Snowfall"
     },
     {
       "day": "Tuesday 22nd",
       "high": 9,
-      "low": 0,
+      "low": -2,
       "conditions": "Sunny"
     },
     {
@@ -97,7 +91,7 @@
     {
       "day": "Thursday 24th",
       "high": 18,
-      "low": 3,
+      "low": 1,
       "conditions": "Sunny"
     },
     {
@@ -110,6 +104,12 @@
       "day": "Saturday 26th",
       "high": 21,
       "low": 10,
+      "conditions": "Cloudy with Moderate/Heavy Snowfall"
+    },
+    {
+      "day": "Sunday 27th",
+      "high": 21,
+      "low": 18,
       "conditions": "Cloudy with Moderate/Heavy Snowfall"
     }
   ]
