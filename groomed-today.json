@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T14:00:58.178666+00:00",
+  "updatedAt": "2026-12-25T14:00:58.171655+00:00",
   "groomedRunIds": [
     "1-80",
     "blue-grouse",
@@ -43,6 +43,7 @@
     "leigh-lane",
     "little-easter-bowl",
     "lookout-bowl",
+    "lower-canyon",
     "lower-college",
     "lower-flying-squirrel",
     "lower-picabo-street",
@@ -56,6 +57,7 @@
     "muffys-medals",
     "numbers",
     "ridge",
+    "roundhouse-slope",
     "sigis-bowl",
     "sunset-strip",
     "upper-can-can",
@@ -85,49 +87,49 @@
     "last7d": 6,
     "base": 32,
     "season": 48,
-    "resortUpdated": "Dec 24, 5:29 AM MT"
+    "resortUpdated": "Dec 25, 5:32 AM MT"
   },
   "forecast": [
     {
       "day": "Today",
       "high": 19,
-      "low": 5,
-      "conditions": "Sunny"
-    },
-    {
-      "day": "Friday 25th",
-      "high": 19,
-      "low": 10,
+      "low": 7,
       "conditions": "Cloudy with Moderate/Heavy Snowfall"
     },
     {
       "day": "Saturday 26th",
-      "high": 19,
-      "low": 9,
+      "high": 18,
+      "low": 7,
       "conditions": "Sunny"
     },
     {
       "day": "Sunday 27th",
-      "high": 19,
-      "low": 12,
-      "conditions": "Partly Cloudy"
+      "high": 18,
+      "low": 9,
+      "conditions": "Sunny"
     },
     {
       "day": "Monday 28th",
       "high": 25,
-      "low": 10,
+      "low": 9,
       "conditions": "Partly Cloudy"
     },
     {
       "day": "Tuesday 29th",
-      "high": 23,
-      "low": 18,
+      "high": 21,
+      "low": 16,
       "conditions": "Mostly Cloudy"
     },
     {
       "day": "Wednesday 30th",
       "high": 25,
       "low": 18,
+      "conditions": "Cloudy with Moderate/Heavy Snowfall"
+    },
+    {
+      "day": "Thursday 31st",
+      "high": 25,
+      "low": 21,
       "conditions": "Cloudy with Moderate/Heavy Snowfall"
     }
   ]
