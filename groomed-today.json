@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T14:00:57.162807+00:00",
+  "updatedAt": "2026-12-30T14:01:01.309271+00:00",
   "groomedRunIds": [
     "1-80",
     "blue-grouse",
@@ -8,7 +8,6 @@
     "broadway-face",
     "christins-silver",
     "christmas-ridge",
-    "graduate",
     "gretchens-gold",
     "gun-tower-lane",
     "international",
@@ -16,10 +15,12 @@
     "lower-broadway",
     "lower-canyon",
     "lower-college",
+    "lower-greyhawk",
     "lower-limelight",
     "lower-picabo-street",
     "lower-river-run",
     "lower-warm-springs",
+    "mid-greyhawk",
     "mid-limelight",
     "mid-river-run",
     "mid-warm-springs",
@@ -27,9 +28,9 @@
     "ridge",
     "roundhouse-slope",
     "sunset-strip",
+    "upper-canyon",
     "upper-college",
     "upper-flying-squirrel",
-    "upper-janss-pass",
     "upper-limelight",
     "upper-warm-springs",
     "warm-springs-face"
@@ -59,6 +60,7 @@
     "lower-canyon",
     "lower-college",
     "lower-flying-squirrel",
+    "lower-greyhawk",
     "lower-holiday",
     "lower-limelight",
     "lower-picabo-street",
@@ -66,6 +68,7 @@
     "lower-warm-springs",
     "mayday-bowl",
     "mid-christmas-bowl",
+    "mid-greyhawk",
     "mid-holiday",
     "mid-limelight",
     "mid-picabo-street",
@@ -79,6 +82,7 @@
     "sigis-bowl",
     "sunset-strip",
     "upper-can-can",
+    "upper-canyon",
     "upper-college",
     "upper-flying-squirrel",
     "upper-french-dip",
@@ -104,55 +108,55 @@
     "seattle-ridge"
   ],
   "snowReport": {
-    "overnight": 0,
-    "last24h": 0,
-    "last7d": 7,
-    "base": 32,
-    "season": 55,
-    "resortUpdated": "Dec 29, 5:10 AM MT"
+    "overnight": 2,
+    "last24h": 4,
+    "last7d": 11,
+    "base": 38,
+    "season": 59,
+    "resortUpdated": "Dec 30, 6:23 AM MT"
   },
   "forecast": [
     {
       "day": "Today",
       "high": 21,
-      "low": 14,
-      "conditions": "Mostly Cloudy"
-    },
-    {
-      "day": "Wednesday 30th",
-      "high": 25,
       "low": 16,
       "conditions": "Cloudy with Moderate/Heavy Snowfall"
     },
     {
       "day": "Thursday 31st",
       "high": 21,
-      "low": 18,
+      "low": 16,
       "conditions": "Cloudy with Moderate/Heavy Snowfall"
     },
     {
       "day": "Friday 1st",
-      "high": 27,
-      "low": 18,
+      "high": 25,
+      "low": 12,
       "conditions": "Cloudy with Moderate/Heavy Snowfall"
     },
     {
       "day": "Saturday 2nd",
-      "high": 27,
+      "high": 25,
       "low": 18,
       "conditions": "Cloudy with Moderate/Heavy Snowfall"
     },
     {
       "day": "Sunday 3rd",
       "high": 19,
-      "low": 12,
+      "low": 10,
       "conditions": "Partly Cloudy"
     },
     {
       "day": "Monday 4th",
       "high": 19,
-      "low": 18,
+      "low": 10,
       "conditions": "Cloudy with Moderate/Heavy Snowfall"
+    },
+    {
+      "day": "Tuesday 5th",
+      "high": 18,
+      "low": 10,
+      "conditions": "Mostly Cloudy"
     }
   ]
 }
