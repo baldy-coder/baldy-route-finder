@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T14:01:04.873420+00:00",
+  "updatedAt": "2027-01-02T14:00:58.139040+00:00",
   "groomedRunIds": [
     "1-80",
     "blue-grouse",
@@ -48,6 +48,7 @@
     "christins-silver",
     "christmas-bowl",
     "christmas-ridge",
+    "cold-springs-chutes",
     "cut-off",
     "easter-bowl",
     "graduate",
@@ -61,6 +62,7 @@
     "lookout-bowl",
     "lower-broadway",
     "lower-canyon",
+    "lower-christmas-bowl",
     "lower-college",
     "lower-cozy",
     "lower-flying-squirrel",
@@ -87,7 +89,9 @@
     "ridge",
     "roundhouse-slope",
     "sigis-bowl",
+    "sunrise-bowl",
     "sunset-strip",
+    "the-glades",
     "upper-can-can",
     "upper-canyon",
     "upper-college",
@@ -118,54 +122,54 @@
     "seattle-ridge"
   ],
   "snowReport": {
-    "overnight": 2,
-    "last24h": 2,
-    "last7d": 26,
-    "base": 51,
-    "season": 74,
-    "resortUpdated": "Jan 01, 6:47 AM MT"
+    "overnight": 9,
+    "last24h": 11,
+    "last7d": 37,
+    "base": 60,
+    "season": 86,
+    "resortUpdated": "Jan 02, 6:36 AM MT"
   },
   "forecast": [
     {
       "day": "Today",
       "high": 27,
-      "low": 16,
-      "conditions": "Mostly Cloudy"
-    },
-    {
-      "day": "Saturday 2nd",
-      "high": 27,
-      "low": 16,
+      "low": 12,
       "conditions": "Cloudy with Moderate/Heavy Snowfall"
     },
     {
       "day": "Sunday 3rd",
-      "high": 16,
+      "high": 14,
       "low": 7,
       "conditions": "Sunny"
     },
     {
       "day": "Monday 4th",
       "high": 16,
-      "low": 10,
+      "low": 9,
       "conditions": "Cloudy with Moderate/Heavy Snowfall"
     },
     {
       "day": "Tuesday 5th",
       "high": 27,
-      "low": 16,
+      "low": 18,
       "conditions": "Cloudy with Moderate/Heavy Snowfall"
     },
     {
       "day": "Wednesday 6th",
-      "high": 30,
-      "low": 25,
+      "high": 28,
+      "low": 27,
       "conditions": "Cloudy with Moderate/Heavy Snowfall"
     },
     {
       "day": "Thursday 7th",
       "high": 28,
-      "low": 27,
+      "low": 23,
+      "conditions": "Cloudy with Moderate/Heavy Snowfall"
+    },
+    {
+      "day": "Friday 8th",
+      "high": 25,
+      "low": 18,
       "conditions": "Cloudy with Moderate/Heavy Snowfall"
     }
   ]
